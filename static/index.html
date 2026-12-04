@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Trending Analysis — Creator Studio & 3D Viral Terrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Floating Centered Pill Nav -->
+  <div class="floating-nav-wrap">
+    <header class="floating-pill">
+      <div class="pill-brand">
+        <span class="play-icon">&#9654;</span>
+        <div>
+          <strong>YouTube Trending</strong>
+          <small>Creator Studio EDA</small>
+        </div>
+      </div>
+
+      <div class="pill-filters">
+        <select id="regionFilter" aria-label="Region"><option value="">All Regions</option></select>
+        <select id="categoryFilter" aria-label="Category"><option value="">All Categories</option></select>
+        <select id="trendSpeedFilter" aria-label="Trend Speed">
+          <option value="">Any Trend Speed</option>
+          <option value="6">Ultra-Fast (&le;6h)</option>
+          <option value="12">Fast (&le;12h)</option>
+          <option value="24">Same-Day (&le;24h)</option>
+        </select>
+        <button id="liveSyncBtn" class="btn-neon">Sync API</button>
+        <button id="resetBtn" class="btn-subtle">Reset</button>
+      </div>
+    </header>
+  </div>
+
+  <main class="studio-wrap">
+    <!-- Full-Width 3D Viral Terrain Hero -->
+    <section class="hero-stage">
+      <div id="viral3dCanvas"></div>
+      <div id="viralTooltip" class="viral-tooltip hidden"></div>
+
+      <!-- HUD Overlay Top-Left -->
+      <div class="hud-top-left">
+        <span class="hud-badge" id="apiSourceBadge">PANDAS + API ADAPTER</span>
+        <h1>3D Viral Velocity Landscape</h1>
+        <p>Neon pillars map trending videos across <b>Category</b>, <b>Publish Hour (0–23h)</b>, and <b>Views/Hour</b>.</p>
+      </div>
+
+      <!-- HUD Overlay Top-Right -->
+      <div class="hud-top-right">
+        <button id="btnCamStudio" class="hud-btn">Studio</button>
+        <button id="btnCamHorizon" class="hud-btn">Horizon</button>
+        <button id="btnCamTop" class="hud-btn">Top</button>
+        <button id="btnAutoSpin" class="hud-btn active">Auto-Spin</button>
+      </div>
+
+      <!-- HUD Overlay Bottom-Left: Selected Video -->
+      <div id="videoHudCard" class="hud-bottom-left">
+        <strong>Click any 3D pillar to inspect video</strong>
+        <span class="muted">Hover for quick stats · Drag to orbit · Scroll to zoom</span>
+      </div>
+    </section>
+
+    <!-- 3-Column Command Grid -->
+    <section class="command-grid">
+      <div class="kpi-column">
+        <div class="stat-tile">
+          <span>Trending Videos</span>
+          <strong id="kpiVideos">—</strong>
+          <small>Top Category: <b id="kpiTopCat">—</b></small>
+        </div>
+        <div class="stat-tile">
+          <span>Cumulative Views</span>
+          <strong id="kpiViews">—</strong>
+          <small>Peak Velocity: <b id="kpiPeakVel">—</b> K/hr</small>
+        </div>
+        <div class="stat-tile">
+          <span>Avg Engagement</span>
+          <strong id="kpiEngage">—</strong>
+          <small>Avg Time to Trend: <b id="kpiTimeTrend">—</b>h</small>
+        </div>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-head">
+          <div>
+            <h3>Category Avg Views (M)</h3>
+            <p>Which niches drive maximum reach</p>
+          </div>
+          <span class="chip-violet">Pandas EDA</span>
+        </div>
+        <div class="chart-box"><canvas id="catChart"></canvas></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-head">
+          <div>
+            <h3>Publish Hour Viral Curve</h3>
+            <p>Best upload hours (UTC) for velocity</p>
+          </div>
+          <span class="chip-coral">Timing</span>
+        </div>
+        <div class="chart-box"><canvas id="hourChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Trending Video Card Gallery -->
+    <section class="gallery-section">
+      <div class="gallery-head">
+        <div>
+          <h2>Trending Video Feed</h2>
+          <p class="muted">Ranked by viral velocity, total views, or engagement rate</p>
+        </div>
+        <select id="feedSort">
+          <option value="viral_velocity_k_hr">Sort: Viral Velocity (K/hr)</option>
+          <option value="views">Sort: Total Views</option>
+          <option value="engagement_pct">Sort: Engagement %</option>
+        </select>
+      </div>
+      <div id="videoGallery" class="video-gallery"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
